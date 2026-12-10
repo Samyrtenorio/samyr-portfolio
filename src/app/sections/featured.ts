@@ -15,7 +15,7 @@ import { FEATURED } from '../data';
         <span class="badge-new">{{ lang() === 'pt' ? 'NOVO' : 'NEW' }}</span>
         <div class="shot">
           <div class="browser">
-            <div class="bar-top"><i></i><i></i><i></i><span>localhost · {{ p.slug }}</span></div>
+            <div class="bar-top"><i></i><i></i><i></i><span>{{ p.demo.replace('https://', '') }}</span></div>
             <img [src]="p.images[active()[i]]" [alt]="p.name + ' — ' + p.tagline[lang()]" loading="lazy" width="1600" height="920">
           </div>
           <div class="thumbs">
@@ -34,7 +34,8 @@ import { FEATURED } from '../data';
             @for (s of p.ai; track s) { <span class="chip ai">{{ s }}</span> }
           </div>
           <div class="acts">
-            <a class="btn p" [href]="p.url" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn p" [href]="p.demo" target="_blank" rel="noopener">{{ lang() === 'pt' ? 'Demo ao vivo' : 'Live demo' }} ↗</a>
+            <a class="btn g" [href]="p.url" target="_blank" rel="noopener">GitHub ↗</a>
             <a class="btn g" [href]="p.url + '#readme'" target="_blank" rel="noopener">
               {{ lang() === 'pt' ? 'Decisões técnicas (README)' : 'Technical decisions (README)' }}
             </a>

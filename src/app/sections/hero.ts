@@ -14,7 +14,7 @@ import { ROLES } from '../data';
           <span class="w"><span>Samyr</span></span><br>
           <span class="w"><span class="stroke">Akin</span></span> <span class="w"><span><em>Cavalcanti</em></span></span>
         </h1>
-        <div class="role"><span style="color:var(--lime)">$</span> <b>{{ typed() }}</b><span class="caret"></span></div>
+        <div class="role"><span style="color:var(--lime)">$&nbsp;</span><b>{{ typed() }}</b><span class="caret"></span></div>
         <div class="cta">
           <a class="btn p" href="#contato"><span lang="pt">Vamos conversar</span><span lang="en">Let's talk</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -27,7 +27,7 @@ import { ROLES } from '../data';
       <div #card class="idcard in rv" (mousemove)="tilt($event)" (mouseleave)="untilt()">
         <div class="idtop"><span>ENGINEER_ID // 0x5A</span><span>{{ clock() }} BRT</span></div>
         <div class="idphoto">
-          <img src="img/avatar.jpg" alt="Samyr Akin Cavalcanti" width="96" height="96">
+          <div class="monogram" aria-hidden="true">SA</div>
           <div>
             <h3>Samyr Akin<br>Cavalcanti</h3>
             <p>Software Engineer · AI Engineering</p>

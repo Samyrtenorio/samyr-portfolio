@@ -65,13 +65,13 @@ export const JOBS: Job[] = [
 ];
 
 export interface Featured {
-  slug: string; name: string; tagline: T; kicker: T; desc: T; images: string[]; url: string;
+  slug: string; name: string; demo: string; tagline: T; kicker: T; desc: T; images: string[]; url: string;
   glow: string; highlights: Record<Lang, string[]>; stack: string[]; ai: string[];
 }
 
 export const FEATURED: Featured[] = [
   {
-    slug: 'aegis-payments', name: 'Aegis', url: 'https://github.com/Samyrtenorio/aegis-payments', glow: 'rgba(200,255,61,.35)',
+    slug: 'aegis-payments', name: 'Aegis', demo: 'https://aegis-payments-lime.vercel.app', url: 'https://github.com/Samyrtenorio/aegis-payments', glow: 'rgba(200,255,61,.35)',
     kicker: { pt: 'Pagamentos internacionais · IA aplicada', en: 'Cross-border payments · Applied AI' },
     tagline: { pt: 'pagamentos com agente de compliance', en: 'payments with an AI compliance agent' },
     desc: {
@@ -87,7 +87,7 @@ export const FEATURED: Featured[] = [
     ai: ['RAG', 'Redis Vector', 'Tool calling', 'Guardrails'],
   },
   {
-    slug: 'atlas-mcp', name: 'Atlas', url: 'https://github.com/Samyrtenorio/atlas-mcp', glow: 'rgba(61,224,255,.35)',
+    slug: 'atlas-mcp', name: 'Atlas', demo: 'https://atlas-mcp-beta.vercel.app', url: 'https://github.com/Samyrtenorio/atlas-mcp', glow: 'rgba(61,224,255,.35)',
     kicker: { pt: 'Model Context Protocol · RAG', en: 'Model Context Protocol · RAG' },
     tagline: { pt: 'copiloto de engenharia com MCP', en: 'engineering copilot over MCP' },
     desc: {
