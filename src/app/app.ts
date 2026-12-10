@@ -1,0 +1,219 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { I18n } from './shared/i18n';
+import { Reveal } from './shared/reveal';
+import { Background } from './shared/background';
+import { Hero } from './sections/hero';
+import { Pipeline } from './sections/pipeline';
+import { Experience } from './sections/experience';
+import { Featured } from './sections/featured';
+import { AiLab } from './sections/ai-lab';
+import { Projects } from './sections/projects';
+import { Lang, MARQUEE } from './data';
+
+/**
+ * Página única do portfólio. Seções interativas são componentes próprios;
+ * seções de conteúdo estático ficam neste template.
+ * Angular 20: standalone, zoneless, Signals e o novo control flow (@if / @for).
+ */
+@Component({
+  selector: 'app-root',
+  imports: [Reveal, Background, Hero, Pipeline, Experience, Featured, AiLab, Projects],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+<app-background />
+
+<nav class="nav">
+  <span class="logo">samyr.dev</span>
+  <a class="l" href="#destaques"><span lang="pt">projetos</span><span lang="en">projects</span></a>
+  <a class="l" href="#experiencia"><span lang="pt">experiência</span><span lang="en">experience</span></a>
+  <a class="l" href="#ai">AI</a>
+  <a class="l" href="#sobre"><span lang="pt">sobre</span><span lang="en">about</span></a>
+  <a class="l" href="#contato"><span lang="pt">contato</span><span lang="en">contact</span></a>
+  <div class="lang">
+    @for (l of langs; track l) {
+      <button type="button" [attr.data-l]="l" (click)="setLang(l)">{{ l.toUpperCase() }}</button>
+    }
+  </div>
+</nav>
+
+<app-hero />
+
+<div class="marq"><div class="t">
+  @for (m of marquee; track $index) { <span>{{ m }}</span> }
+</div></div>
+
+<main>
+<!-- NUMBERS -->
+<section style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Impacto medido</span><span lang="en">Measured impact</span></div>
+    <h2 reveal><span lang="pt">Código que <em>move</em> ponteiros.</span><span lang="en">Code that <em>moves</em> the needle.</span></h2>
+    <div class="nums" reveal>
+      <div class="num"><b data-count="40">0<sup>%</sup></b><p lang="pt">menos tempo de resposta no frontend</p><p lang="en">faster frontend response time</p><small>Zup · Itaú</small></div>
+      <div class="num"><b data-count="35">0<sup>%</sup></b><p lang="pt">mais performance em banco e backend</p><p lang="en">better database & backend performance</p><small>IBM</small></div>
+      <div class="num"><b data-count="25">0<sup>%</sup></b><p lang="pt">menos latência de consultas</p><p lang="en">lower query latency</p><small>Decision · Itaú</small></div>
+      <div class="num"><b data-count="15">0<sup>%</sup></b><p lang="pt">menos incidentes pós-deploy</p><p lang="en">fewer post-deploy incidents</p><small>CI&amp;T · Open Finance</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section id="destaques">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Projetos autorais</span><span lang="en">Flagship projects</span></div>
+    <h2 reveal><span lang="pt">Cartas na <em>manga</em>.</span><span lang="en">Aces up my <em>sleeve</em>.</span></h2>
+    <p class="lead" reveal>
+      <span lang="pt">Dois sistemas completos, do banco de dados à interface, com cada decisão técnica documentada no README: idempotência, outbox, mensageria, RAG, agentes e MCP.</span>
+      <span lang="en">Two complete systems, from database to UI, with every technical decision documented in the README: idempotency, outbox, messaging, RAG, agents and MCP.</span>
+    </p>
+    <app-featured />
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experiencia">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Experiência</span><span lang="en">Experience</span></div>
+    <h2 reveal><span lang="pt">Onde já <em>deployei</em>.</span><span lang="en">Where I've <em>shipped</em>.</span></h2>
+    <p class="lead" reveal><span lang="pt">Clique em cada empresa para ver as entregas.</span><span lang="en">Click a company to see what I delivered.</span></p>
+    <app-experience />
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="tag"><span lang="pt">Sobre</span><span lang="en">About</span></div>
+      <h2 reveal><span lang="pt">Arquitetura sólida.<br><em>IA aplicada.</em></span><span lang="en">Solid architecture.<br><em>Applied AI.</em></span></h2>
+      <div lang="pt">
+        <p reveal>Sou <strong>Software Engineer</strong> com cerca de <strong>5 anos em sistemas financeiros</strong>, com foco em <span class="hl">AI Engineering</span>. Construo aplicações com <strong>.NET e AWS</strong> e integro <strong>LLMs, RAG e AI Agents</strong> a produtos reais.</p>
+        <p reveal>No backend: C#, ASP.NET Core e Entity Framework Core, com microsserviços na AWS. No frontend: Angular, React e TypeScript. Meu foco são APIs REST, integrações entre sistemas e aplicações de alta disponibilidade.</p>
+        <p reveal>Hoje aplico RAG e orquestração de AI Agents na plataforma de <strong>International Cash Management do Itaú Unibanco</strong>, e curso pós em Engenharia de IA Aplicada.</p>
+      </div>
+      <div lang="en">
+        <p reveal>I'm a <strong>Software Engineer</strong> with about <strong>5 years in financial systems</strong>, focused on <span class="hl">AI Engineering</span>. I build applications with <strong>.NET and AWS</strong> and bring <strong>LLMs, RAG and AI Agents</strong> into real products.</p>
+        <p reveal>Backend: C#, ASP.NET Core and Entity Framework Core, with microservices on AWS. Frontend: Angular, React and TypeScript. My focus is REST APIs, system integration and high-availability applications.</p>
+        <p reveal>Today I apply RAG and AI Agent orchestration on <strong>Itaú Unibanco's International Cash Management</strong> platform, while doing a postgraduate degree in Applied AI Engineering.</p>
+      </div>
+      <div class="banks" reveal>
+        <div class="bank"><b>Itaú Unibanco</b><span>Cash Mgmt · AI</span></div>
+        <div class="bank"><b>Bradesco</b><span>Open Finance</span></div>
+        <div class="bank"><b>Banco do Brasil</b><span lang="pt">Modernização</span><span lang="en">Modernization</span></div>
+      </div>
+    </div>
+    <app-pipeline reveal />
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai" class="ai-sec">
+  <div class="wrap">
+    <div class="tag">AI Engineering</div>
+    <h2 reveal><span lang="pt">LLMs em <em>produção</em>,<br>não em demo.</span><span lang="en">LLMs in <em>production</em>,<br>not in demos.</span></h2>
+    <p class="lead" reveal><span lang="pt">IA generativa só vale quando é rápida, segura, observável e útil. Gerar código ficou fácil; projetar sistemas resilientes continua exigindo engenharia.</span><span lang="en">Generative AI only matters when it is fast, secure, observable and useful. Generating code got easy; designing resilient systems still takes engineering.</span></p>
+    <app-ai-lab />
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="tag">Stack</div>
+    <h2 reveal><span lang="pt">Caixa de <em>ferramentas</em>.</span><span lang="en">The <em>toolbox</em>.</span></h2>
+    <div class="stack-grid">
+      <div class="sg" reveal><h5>Backend <span>01</span></h5><ul><li>C# · .NET<span>core</span></li><li>ASP.NET Core<span>api</span></li><li>Entity Framework Core<span>orm</span></li><li>Node.js · BFF<span>edge</span></li><li>WCF · SOAP<span>legacy</span></li><li>SQL Server · PostgreSQL<span>db</span></li></ul></div>
+      <div class="sg" reveal><h5>Frontend <span>02</span></h5><ul><li>Angular<span>signals</span></li><li>React<span>hooks</span></li><li>TypeScript<span>strict</span></li><li>RxJS<span>streams</span></li><li>AngularJS<span>migration</span></li><li>Design Systems<span>ui</span></li></ul></div>
+      <div class="sg" reveal><h5>Cloud · Ops <span>03</span></h5><ul><li>AWS Lambda · ECS<span>compute</span></li><li>Aurora · SQS/SNS<span>data</span></li><li>CloudWatch<span>obs</span></li><li>Docker · Kubernetes<span>ship</span></li><li>Kafka · RabbitMQ<span>events</span></li><li>Azure · CI/CD<span>pipeline</span></li></ul></div>
+      <div class="sg" reveal><h5>AI · Quality <span>04</span></h5><ul><li>LLMs · OpenAI API<span>gen</span></li><li>RAG · Redis · pgvector<span>ctx</span></li><li>MCP · LangGraph<span>agents</span></li><li>xUnit · Jest<span>unit</span></li><li>Cypress · Playwright<span>e2e</span></li><li>Spec-Driven Dev<span>spec</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Mais no GitHub</span><span lang="en">More on GitHub</span></div>
+    <h2 reveal><span lang="pt">Laboratório <em>aberto</em>.</span><span lang="en">The <em>open</em> lab.</span></h2>
+    <p class="lead" reveal><span lang="pt">Estudos e experimentos que construí em público ao longo do caminho.</span><span lang="en">Studies and experiments I've built in public along the way.</span></p>
+    <app-projects />
+    <div class="gh-strip" reveal>
+      <span><b>38+</b> <span lang="pt">repositórios públicos · desde 2022</span><span lang="en">public repositories · since 2022</span></span>
+      <a class="btn g" href="https://github.com/Samyrtenorio?tab=repositories" target="_blank" rel="noopener"><span lang="pt">Ver todos no GitHub ↗</span><span lang="en">See all on GitHub ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="escrita">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Escrevo sobre</span><span lang="en">I write about</span></div>
+    <h2 reveal><span lang="pt">Ideias, <em>em público</em>.</span><span lang="en">Ideas, <em>in public</em>.</span></h2>
+    <p class="lead" reveal><span lang="pt">Posts técnicos bilíngues no LinkedIn para mais de 5 mil seguidores.</span><span lang="en">Bilingual technical posts on LinkedIn for 5,000+ followers.</span></p>
+    <div class="posts">
+      <a class="post" reveal [href]="linkedinActivity" target="_blank" rel="noopener"><div><span class="k">ANGULAR × C#</span><h4 lang="pt">Angular e C# têm mais em comum do que parece</h4><h4 lang="en">Angular and C# have more in common than you'd think</h4></div><div class="imp"><b>16.3k</b><span lang="pt">impressões</span><span lang="en">impressions</span></div></a>
+      <a class="post" reveal [href]="linkedinActivity" target="_blank" rel="noopener"><div><span class="k">.NET + ANGULAR</span><h4 lang="pt">O back fala JSON, o front espera um contrato</h4><h4 lang="en">The back-end speaks JSON, the front-end expects a contract</h4></div><div class="imp"><b>8.4k</b><span lang="pt">impressões</span><span lang="en">impressions</span></div></a>
+      <a class="post" reveal [href]="linkedinActivity" target="_blank" rel="noopener"><div><span class="k">DISTRIBUTED SYSTEMS</span><h4 lang="pt">Idempotência: quando a API acerta e o cliente acha que falhou</h4><h4 lang="en">Idempotency: when the API succeeds but the client thinks it failed</h4></div><div class="imp"><b>R$500</b><span lang="pt">× 2 nunca mais</span><span lang="en">× 2 never again</span></div></a>
+      <a class="post" reveal [href]="linkedinActivity" target="_blank" rel="noopener"><div><span class="k">AI ENGINEERING</span><h4 lang="pt">AI Engineering com Angular vai além de um chatbot</h4><h4 lang="en">AI Engineering with Angular is more than a chatbot</h4></div><div class="imp"><b>BFF</b><span>→ LLM → RAG</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="formacao">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Formação</span><span lang="en">Education</span></div>
+    <h2 reveal><span lang="pt">Sempre <em>compilando</em>.</span><span lang="en">Always <em>compiling</em>.</span></h2>
+    <div class="edu">
+      <div class="ed" reveal><span class="y">2026 → <span lang="pt">atual</span><span lang="en">now</span></span><h4>UNIPDS</h4><div class="s"><span lang="pt">Pós-graduação · Engenharia de IA Aplicada</span><span lang="en">Postgraduate · Applied AI Engineering</span></div>
+        <p lang="pt">IA generativa, LLMs, agentes autônomos, pipelines RAG, engenharia de prompts e arquitetura escalável com segurança e governança.</p>
+        <p lang="en">Generative AI, LLMs, autonomous agents, RAG pipelines, prompt engineering and scalable architecture with security and governance.</p>
+        <div class="bar"><i data-w="20%"></i></div></div>
+      <div class="ed" reveal><span class="y">2022 → 2026</span><h4>Descomplica</h4><div class="s"><span lang="pt">Bacharelado · Engenharia de Software</span><span lang="en">B.Sc. · Software Engineering</span></div>
+        <p lang="pt">C#, .NET, Angular, Docker, microsserviços, SQL e o ciclo de vida completo do software, aplicado na prática em plataformas financeiras.</p>
+        <p lang="en">C#, .NET, Angular, Docker, microservices, SQL and the full software lifecycle, applied hands-on in financial platforms.</p>
+        <div class="bar"><i data-w="100%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="tag" style="justify-content:center"><span lang="pt">Contato</span><span lang="en">Contact</span></div>
+    <h2 reveal><span lang="pt">Bora construir<br><em>algo grande?</em></span><span lang="en">Let's build<br><em>something big?</em></span></h2>
+    <p class="lead" reveal style="margin:0 auto"><span lang="pt">Procuro vagas de Software Engineer e AI Engineer com .NET, AWS, LLMs, RAG e AI Agents, no Brasil ou remoto para fora.</span><span lang="en">Looking for Software Engineer and AI Engineer roles with .NET, AWS, LLMs, RAG and AI Agents, in Brazil or remote worldwide.</span></p>
+    <div class="mail" reveal (click)="copyEmail()">{{ email }} <small>{{ copied() ? (lang() === 'pt' ? 'copiado ✓' : 'copied ✓') : (lang() === 'pt' ? 'clique para copiar' : 'click to copy') }}</small></div>
+    <div class="socials" reveal>
+      <a class="btn p" [href]="'mailto:' + email">Email</a>
+      <a class="btn g" href="https://www.linkedin.com/in/samyrakin-dotnet/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn g" href="https://github.com/Samyrtenorio" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Samyr Akin Cavalcanti</span>
+  <span>Angular 20 · zoneless · Signals — <span lang="pt">feito à mão, sem biblioteca de UI</span><span lang="en">hand-built, no UI library</span></span>
+</div></footer>
+  `,
+})
+export class App {
+  private readonly i18n = inject(I18n);
+  protected readonly lang = this.i18n.lang;
+  protected readonly langs: Lang[] = ['pt', 'en'];
+  protected readonly marquee = [...MARQUEE, ...MARQUEE]; // duplicado para o loop infinito do CSS
+  protected readonly email = 'samyrcavalcanti' + '@' + 'gmail.com';
+  protected readonly linkedinActivity = 'https://www.linkedin.com/in/samyrakin-dotnet/recent-activity/all/';
+  protected readonly copied = signal(false);
+
+  protected setLang(l: Lang): void {
+    this.i18n.lang.set(l);
+  }
+
+  protected copyEmail(): void {
+    navigator.clipboard?.writeText(this.email);
+    this.copied.set(true);
+  }
+}
