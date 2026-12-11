@@ -35,7 +35,7 @@ import { CV, ROLES } from '../data';
           </div>
         </div>
         <div class="kv">
-          <div><span lang="pt">base</span><span lang="en">based in</span><span>São Paulo, BR</span></div>
+          <div><span lang="pt">base</span><span lang="en">based in</span><span>Recife, BR</span></div>
           <div><span lang="pt">atual</span><span lang="en">current</span><span>Decision Inc. → Itaú Unibanco</span></div>
           <div><span lang="pt">domínio</span><span lang="en">domain</span><span><span lang="pt">Sistemas financeiros</span><span lang="en">Financial systems</span></span></div>
           <div><span lang="pt">experiência</span><span lang="en">experience</span><span>~5 <span lang="pt">anos</span><span lang="en">years</span></span></div>

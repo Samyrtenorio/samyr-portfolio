@@ -146,8 +146,8 @@ export class Terminal {
         : 'Yes! Open to Software Engineer and AI Engineer roles with .NET, AWS, LLMs, RAG and AI Agents, in Brazil or remote worldwide. Type "contact".',
     },
     {
-      id: 'where', match: /onde (voce )?mora|cidade|localiza|sao paulo|where.*(live|based)|location/,
-      answer: l => l === 'pt' ? 'São Paulo, Brasil. Trabalho remoto.' : 'São Paulo, Brazil. Working remotely.',
+      id: 'where', match: /onde (voce )?mora|cidade|localiza|recife|sao paulo|where.*(live|based)|location/,
+      answer: l => l === 'pt' ? 'Recife, Brasil. Trabalho remoto.' : 'Recife, Brazil. Working remotely.',
     },
     {
       id: 'who', match: /quem|whoami|sobre voce|apresenta|about|who are|yourself|nome|name/,
