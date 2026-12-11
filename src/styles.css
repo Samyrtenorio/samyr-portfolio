@@ -277,3 +277,26 @@ app-pipeline { align-self: stretch; }
 
 /* monograma no lugar da foto */
 .monogram{width:96px;height:96px;flex:none;border-radius:22px;display:grid;place-content:center;font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.04em;color:#000;background:linear-gradient(135deg,var(--lime),#7fe0a0 55%,var(--violet));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 18px 40px -18px rgba(200,255,61,.6)}
+
+/* ---------- correções mobile (overflow horizontal) ---------- */
+html,body{overflow-x:clip;max-width:100%}
+.hero-grid>*,.about-grid>*,.feat>*,.job>*,.bento>*,.stack-grid>*,.proj-grid>*,.posts>*,.edu>*,.nums>*{min-width:0}
+.banks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bank b{overflow-wrap:anywhere}
+.pipe svg{max-width:100%}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .banks{grid-template-columns:1fr}
+  .stack-grid{grid-template-columns:1fr}
+  .nums .num{padding:26px 18px}
+  .idcard{padding:20px}
+  .kv div{flex-wrap:wrap}
+  .job h3 small{display:block;margin:6px 0 0}
+  .feat .info{padding:22px}
+  .feat .shot{padding:16px}
+  .post{grid-template-columns:1fr}
+  .post .imp{text-align:left}
+  .mail{font-size:15px;padding:16px 18px;flex-wrap:wrap;justify-content:center;max-width:100%;overflow-wrap:anywhere}
+  .nav{max-width:calc(100vw - 24px)}
+  section{padding:72px 0}
+}
