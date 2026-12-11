@@ -148,3 +148,9 @@ export const TRACE = {
     ['', 'sqs.publish(payment.created) · ecs task ok'], ['ok', '200 OK · streamed to client'],
   ] as [string, string][],
 };
+
+/** Currículos em PDF (gerados a partir do LinkedIn), servidos de /public/cv. */
+export const CV: Record<Lang, string> = {
+  pt: 'cv/Samyr-Akin-Cavalcanti-CV-PT.pdf',
+  en: 'cv/Samyr-Akin-Cavalcanti-Resume-EN.pdf',
+};

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
+import { ThemeService } from './theme';
 
 /**
  * Fundo animado: partículas que lembram um espaço vetorial de embeddings.
@@ -15,6 +16,7 @@ export class Background {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const theme = inject(ThemeService).theme;
 
     afterNextRender(() => {
       const cv = this.canvas().nativeElement;
@@ -43,6 +45,7 @@ export class Background {
 
       const draw = () => {
         ctx.clearRect(0, 0, w, h);
+        const light = theme() === 'light';
         for (const p of pts) {
           if (!reduced) { p.x += p.vx; p.y += p.vy; }
           if (p.x < 0 || p.x > w) p.vx *= -1;
@@ -54,13 +57,13 @@ export class Background {
           for (let j = i + 1; j < pts.length; j++) {
             const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
             if (d < 120) {
-              ctx.strokeStyle = `rgba(143,123,255,${(1 - d / 120) * 0.16})`;
+              ctx.strokeStyle = `rgba(${light ? '110,90,230' : '143,123,255'},${(1 - d / 120) * (light ? 0.22 : 0.16)})`;
               ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             }
           }
         }
         for (const p of pts) {
-          ctx.fillStyle = p.c ? 'rgba(200,255,61,.8)' : 'rgba(238,240,243,.35)';
+          ctx.fillStyle = p.c ? (light ? 'rgba(90,140,0,.75)' : 'rgba(200,255,61,.8)') : (light ? 'rgba(20,24,32,.25)' : 'rgba(238,240,243,.35)');
           ctx.beginPath(); ctx.arc(p.x, p.y, p.c ? 1.8 : 1.2, 0, 7); ctx.fill();
         }
         raf = requestAnimationFrame(draw);

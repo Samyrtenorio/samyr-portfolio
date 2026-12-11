@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { I18n } from './shared/i18n';
 import { Reveal } from './shared/reveal';
 import { Background } from './shared/background';
@@ -8,7 +8,9 @@ import { Experience } from './sections/experience';
 import { Featured } from './sections/featured';
 import { AiLab } from './sections/ai-lab';
 import { Projects } from './sections/projects';
-import { Lang, MARQUEE } from './data';
+import { Terminal } from './sections/terminal';
+import { ThemeService } from './shared/theme';
+import { CV, Lang, MARQUEE } from './data';
 
 /**
  * Página única do portfólio. Seções interativas são componentes próprios;
@@ -17,7 +19,7 @@ import { Lang, MARQUEE } from './data';
  */
 @Component({
   selector: 'app-root',
-  imports: [Reveal, Background, Hero, Pipeline, Experience, Featured, AiLab, Projects],
+  imports: [Reveal, Background, Hero, Pipeline, Experience, Featured, AiLab, Projects, Terminal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
 <app-background />
@@ -29,6 +31,15 @@ import { Lang, MARQUEE } from './data';
   <a class="l" href="#ai">AI</a>
   <a class="l" href="#sobre"><span lang="pt">sobre</span><span lang="en">about</span></a>
   <a class="l" href="#contato"><span lang="pt">contato</span><span lang="en">contact</span></a>
+  <a class="l cv" [href]="cv()" download>CV ↓</a>
+  <button type="button" class="theme-btn" (click)="theme.toggle()"
+          [attr.aria-label]="theme.theme() === 'dark' ? (lang() === 'pt' ? 'Mudar para tema claro' : 'Switch to light theme') : (lang() === 'pt' ? 'Mudar para tema escuro' : 'Switch to dark theme')">
+    @if (theme.theme() === 'dark') {
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    } @else {
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    }
+  </button>
   <div class="lang">
     @for (l of langs; track l) {
       <button type="button" [attr.data-l]="l" (click)="setLang(l)">{{ l.toUpperCase() }}</button>
@@ -116,6 +127,16 @@ import { Lang, MARQUEE } from './data';
   </div>
 </section>
 
+<!-- TERMINAL -->
+<section id="terminal">
+  <div class="wrap">
+    <div class="tag">Terminal</div>
+    <h2 reveal><span lang="pt">Pergunte <em>direto</em>.</span><span lang="en">Just <em>ask</em>.</span></h2>
+    <p class="lead" reveal><span lang="pt">Um terminal de verdade: digite perguntas como "qual sua formação?" ou "quando você se forma?" e ele responde.</span><span lang="en">A real terminal: type questions like "what is your education?" or "when do you graduate?" and it answers.</span></p>
+    <app-terminal reveal />
+  </div>
+</section>
+
 <!-- STACK -->
 <section id="stack">
   <div class="wrap">
@@ -169,10 +190,10 @@ import { Lang, MARQUEE } from './data';
         <p lang="pt">IA generativa, LLMs, agentes autônomos, pipelines RAG, engenharia de prompts e arquitetura escalável com segurança e governança.</p>
         <p lang="en">Generative AI, LLMs, autonomous agents, RAG pipelines, prompt engineering and scalable architecture with security and governance.</p>
         <div class="bar"><i data-w="20%"></i></div></div>
-      <div class="ed" reveal><span class="y">2022 → 2026</span><h4>Descomplica</h4><div class="s"><span lang="pt">Bacharelado · Engenharia de Software</span><span lang="en">B.Sc. · Software Engineering</span></div>
+      <div class="ed" reveal><span class="y">2022 → 2027</span><h4>Descomplica</h4><div class="s"><span lang="pt">Bacharelado · Engenharia de Software</span><span lang="en">B.Sc. · Software Engineering</span></div>
         <p lang="pt">C#, .NET, Angular, Docker, microsserviços, SQL e o ciclo de vida completo do software, aplicado na prática em plataformas financeiras.</p>
         <p lang="en">C#, .NET, Angular, Docker, microservices, SQL and the full software lifecycle, applied hands-on in financial platforms.</p>
-        <div class="bar"><i data-w="100%"></i></div></div>
+        <div class="bar"><i data-w="80%"></i></div></div>
     </div>
   </div>
 </section>
@@ -186,6 +207,7 @@ import { Lang, MARQUEE } from './data';
     <div class="mail" reveal (click)="copyEmail()">{{ email }} <small>{{ copied() ? (lang() === 'pt' ? 'copiado ✓' : 'copied ✓') : (lang() === 'pt' ? 'clique para copiar' : 'click to copy') }}</small></div>
     <div class="socials" reveal>
       <a class="btn p" [href]="'mailto:' + email">Email</a>
+      <a class="btn g" [href]="cv()" download><span lang="pt">Baixar currículo (PDF)</span><span lang="en">Download résumé (PDF)</span> ↓</a>
       <a class="btn g" href="https://www.linkedin.com/in/samyrakin-dotnet/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn g" href="https://github.com/Samyrtenorio" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
@@ -207,6 +229,8 @@ export class App {
   protected readonly email = 'samyrcavalcanti' + '@' + 'gmail.com';
   protected readonly linkedinActivity = 'https://www.linkedin.com/in/samyrakin-dotnet/recent-activity/all/';
   protected readonly copied = signal(false);
+  protected readonly theme = inject(ThemeService);
+  protected readonly cv = computed(() => CV[this.lang()]);
 
   protected setLang(l: Lang): void {
     this.i18n.lang.set(l);

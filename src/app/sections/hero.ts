@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, effect, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { I18n } from '../shared/i18n';
-import { ROLES } from '../data';
+import { CV, ROLES } from '../data';
 
 @Component({
   selector: 'app-hero',
@@ -19,6 +19,7 @@ import { ROLES } from '../data';
           <a class="btn p" href="#contato"><span lang="pt">Vamos conversar</span><span lang="en">Let's talk</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn g" href="#destaques"><span lang="pt">Ver projetos</span><span lang="en">See projects</span> ↓</a>
+          <a class="btn g" [href]="cv()" download><span lang="pt">Baixar CV</span><span lang="en">Download CV</span> ↓</a>
           <a class="btn g" href="https://www.linkedin.com/in/samyrakin-dotnet/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="btn g" href="https://github.com/Samyrtenorio" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
@@ -56,6 +57,7 @@ export class Hero {
   protected readonly typed = signal('');
   protected readonly clock = signal('--:--:--');
   protected readonly ready = signal(false);
+  protected readonly cv = computed(() => CV[this.i18n.lang()]);
 
   private timer?: ReturnType<typeof setTimeout>;
 
