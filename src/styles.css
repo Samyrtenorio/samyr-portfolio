@@ -300,3 +300,6 @@ html,body{overflow-x:clip;max-width:100%}
   .nav{max-width:calc(100vw - 24px)}
   section{padding:72px 0}
 }
+
+/* foto do perfil */
+.idphoto img.avatar{width:120px;height:120px;flex:none;border-radius:22px;object-fit:cover;object-position:center 25%;filter:none;border:1px solid var(--line2);box-shadow:0 18px 40px -18px rgba(200,255,61,.45)}

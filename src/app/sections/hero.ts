@@ -27,7 +27,7 @@ import { ROLES } from '../data';
       <div #card class="idcard in rv" (mousemove)="tilt($event)" (mouseleave)="untilt()">
         <div class="idtop"><span>ENGINEER_ID // 0x5A</span><span>{{ clock() }} BRT</span></div>
         <div class="idphoto">
-          <div class="monogram" aria-hidden="true">SA</div>
+          <img class="avatar" src="img/avatar.jpg" alt="Samyr Akin Cavalcanti" width="120" height="120">
           <div>
             <h3>Samyr Akin<br>Cavalcanti</h3>
             <p>Software Engineer · AI Engineering</p>
