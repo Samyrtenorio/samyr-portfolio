@@ -101,26 +101,26 @@ export class Terminal {
     {
       id: 'ai', match: /\bia\b|\bai\b|llm|rag|agente|agents?|mcp|inteligencia|openai|langchain|langgraph|vetor|vector|embedding/,
       answer: l => l === 'pt'
-        ? 'Uso RAG e orquestração de AI Agents em produção no International Cash Management do Itaú: LLMs via OpenAI API, Redis como banco vetorial, LangChain/LangGraph. Também construí um servidor MCP em .NET (projeto Atlas).'
-        : 'I use RAG and AI Agent orchestration in production on Itaú International Cash Management: LLMs via the OpenAI API, Redis as a vector DB, LangChain/LangGraph. I also built a .NET MCP server (Atlas project).',
+        ? 'Trabalho com IA em produção: um agente para tesoureiros (ordens só por ferramentas tipadas), RAG que cita a fonte ou recusa, triagem de sanções com zero falso negativo e evals de LLM no CI. Stack: OpenAI, Anthropic Claude, LangGraph, MCP, pgvector e Redis.'
+        : 'I ship AI in production: a treasurer agent (orders through typed tools only), RAG that cites its source or refuses, sanctions screening with zero false negatives, and LLM evals in CI. Stack: OpenAI, Anthropic Claude, LangGraph, MCP, pgvector and Redis.',
     },
     {
       id: 'stack', match: /stack|tecnolog|skills?|habilidade|linguag|ferrament|tech|framework|\.net|c#|angular|react|aws/,
       answer: l => l === 'pt'
-        ? 'Backend: C#, .NET, ASP.NET Core, EF Core, Node.js. Frontend: Angular, React, TypeScript, RxJS. Cloud e dados: AWS (Lambda, ECS, Aurora, SQS/SNS), SQL Server, PostgreSQL, Redis, Kafka, RabbitMQ, Docker, Kubernetes. IA: LLMs, RAG, AI Agents, MCP.'
-        : 'Backend: C#, .NET, ASP.NET Core, EF Core, Node.js. Frontend: Angular, React, TypeScript, RxJS. Cloud & data: AWS (Lambda, ECS, Aurora, SQS/SNS), SQL Server, PostgreSQL, Redis, Kafka, RabbitMQ, Docker, Kubernetes. AI: LLMs, RAG, AI Agents, MCP.',
+        ? 'IA: LLMs, RAG, AI Agents, MCP, LangGraph, OpenAI, Anthropic Claude, pgvector, Redis. Backend: C#, .NET, Python, FastAPI, microsserviços na AWS. Frontend: Angular, React, TypeScript. Infra: Docker, Kubernetes, Kafka, RabbitMQ.'
+        : 'AI: LLMs, RAG, AI Agents, MCP, LangGraph, OpenAI, Anthropic Claude, pgvector, Redis. Backend: C#, .NET, Python, FastAPI, microservices on AWS. Frontend: Angular, React, TypeScript. Infra: Docker, Kubernetes, Kafka, RabbitMQ.',
     },
     {
       id: 'current', match: /onde (voce )?trabalha|trabalha (onde|hoje)|emprego atual|atualmente|where.*work|current(ly)?|empresa atual/,
       answer: l => l === 'pt'
-        ? 'Hoje sou Software Engineer na Decision Inc., em projeto para o Itaú Unibanco, na plataforma de International Cash Management (pagamentos internacionais SWIFT, Clearing e Account).'
-        : "I'm currently a Software Engineer at Decision Inc., working for Itaú Unibanco on the International Cash Management platform (SWIFT, Clearing and Account cross-border payments).",
+        ? 'Hoje sou AI Engineer e engenheiro full stack na Decision Inc., alocado no International Cash Management do Itaú Unibanco (pagamentos internacionais).'
+        : "Today I'm an AI Engineer and full stack engineer at Decision Inc., embedded in Itaú Unibanco's International Cash Management (cross-border payments).",
     },
     {
       id: 'experience', match: /experien|trabalh|empresa|carreira|historico|anos|work|job|career|companies|years/,
       answer: l => l === 'pt'
-        ? 'Cerca de 5 anos em sistemas financeiros: Decision Inc. → Itaú (2026–hoje), Zup → Itaú (2025–2026), CI&T → Bradesco Open Finance (2025) e IBM → Banco do Brasil e setor financeiro (2021–2025). Resultados: -40% no tempo de resposta do front, +35% de performance em banco e backend.'
-        : 'About 5 years in financial systems: Decision Inc. → Itaú (2026–now), Zup → Itaú (2025–2026), CI&T → Bradesco Open Finance (2025) and IBM → Banco do Brasil and financial sector (2021–2025). Results: -40% frontend response time, +35% database and backend performance.',
+        ? 'Cerca de 5 anos em sistemas financeiros: Decision Inc. → Itaú (2026–hoje), Zup → Itaú (2025–2026), CI&T → Bradesco Open Finance (2024–2025) e IBM → Banco do Brasil (2021–2024). Resultados: -25% de latência, -40% no tempo de resposta do front e +35% em banco e backend.'
+        : 'About 5 years in financial systems: Decision Inc. → Itaú (2026–now), Zup → Itaú (2025–2026), CI&T → Bradesco Open Finance (2024–2025) and IBM → Banco do Brasil (2021–2024). Results: -25% latency, -40% frontend response time and +35% database and backend performance.',
     },
     {
       id: 'projects', match: /projet|project|aegis|atlas|github|portfolio|repo/,
@@ -142,8 +142,8 @@ export class Terminal {
     {
       id: 'hire', match: /vaga|remot|disponiv|contrat|aberto|hire|hiring|open to|available|job offer/,
       answer: l => l === 'pt'
-        ? 'Sim! Estou aberto a vagas de Software Engineer e AI Engineer com .NET, AWS, LLMs, RAG e AI Agents, no Brasil ou remoto para fora. Digite "contato".'
-        : 'Yes! Open to Software Engineer and AI Engineer roles with .NET, AWS, LLMs, RAG and AI Agents, in Brazil or remote worldwide. Type "contact".',
+        ? 'Sim! Procuro vagas de AI Engineer e Software Engineer com LLMs, RAG, AI Agents, .NET e AWS, no Brasil ou remoto para fora. Digite "contato".'
+        : 'Yes! Looking for AI Engineer and Software Engineer roles with LLMs, RAG, AI Agents, .NET and AWS, in Brazil or remote worldwide. Type "contact".',
     },
     {
       id: 'where', match: /onde (voce )?mora|cidade|localiza|recife|sao paulo|where.*(live|based)|location/,
@@ -152,8 +152,8 @@ export class Terminal {
     {
       id: 'who', match: /quem|whoami|sobre voce|apresenta|about|who are|yourself|nome|name/,
       answer: l => l === 'pt'
-        ? 'Samyr Akin Cavalcanti, Software Engineer com foco em AI Engineering. Construo sistemas financeiros com .NET e AWS e integro LLMs, RAG e AI Agents a produtos reais.'
-        : 'Samyr Akin Cavalcanti, Software Engineer focused on AI Engineering. I build financial systems with .NET and AWS and bring LLMs, RAG and AI Agents into real products.',
+        ? 'Samyr Akin Cavalcanti, AI Engineer e engenheiro de software full stack. Levo IA para produção dentro de fluxos financeiros regulados, com .NET, AWS, Angular e React por baixo.'
+        : 'Samyr Akin Cavalcanti, AI Engineer and full stack software engineer. I take AI into production inside regulated financial flows, with .NET, AWS, Angular and React underneath.',
     },
     {
       id: 'theme', match: /tema|theme|dark|light|claro|escuro/,

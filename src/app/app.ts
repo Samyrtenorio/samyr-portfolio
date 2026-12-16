@@ -26,9 +26,9 @@ import { CV, Lang, MARQUEE } from './data';
 
 <nav class="nav">
   <span class="logo">samyr.dev</span>
+  <a class="l" href="#ai">AI</a>
   <a class="l" href="#destaques"><span lang="pt">projetos</span><span lang="en">projects</span></a>
   <a class="l" href="#experiencia"><span lang="pt">experiência</span><span lang="en">experience</span></a>
-  <a class="l" href="#ai">AI</a>
   <a class="l" href="#sobre"><span lang="pt">sobre</span><span lang="en">about</span></a>
   <a class="l" href="#contato"><span lang="pt">contato</span><span lang="en">contact</span></a>
   <a class="l cv" [href]="cv()" download>CV ↓</a>
@@ -54,17 +54,13 @@ import { CV, Lang, MARQUEE } from './data';
 </div></div>
 
 <main>
-<!-- NUMBERS -->
-<section style="padding-bottom:40px">
+<!-- AI -->
+<section id="ai" class="ai-sec">
   <div class="wrap">
-    <div class="tag"><span lang="pt">Impacto medido</span><span lang="en">Measured impact</span></div>
-    <h2 reveal><span lang="pt">Código que <em>move</em> ponteiros.</span><span lang="en">Code that <em>moves</em> the needle.</span></h2>
-    <div class="nums" reveal>
-      <div class="num"><b data-count="40">0<sup>%</sup></b><p lang="pt">menos tempo de resposta no frontend</p><p lang="en">faster frontend response time</p><small>Zup · Itaú</small></div>
-      <div class="num"><b data-count="35">0<sup>%</sup></b><p lang="pt">mais performance em banco e backend</p><p lang="en">better database & backend performance</p><small>IBM</small></div>
-      <div class="num"><b data-count="25">0<sup>%</sup></b><p lang="pt">menos latência de consultas</p><p lang="en">lower query latency</p><small>Decision · Itaú</small></div>
-      <div class="num"><b data-count="15">0<sup>%</sup></b><p lang="pt">menos incidentes pós-deploy</p><p lang="en">fewer post-deploy incidents</p><small>CI&amp;T · Open Finance</small></div>
-    </div>
+    <div class="tag">AI Engineering</div>
+    <h2 reveal><span lang="pt">LLMs em <em>produção</em>,<br>não em demo.</span><span lang="en">LLMs in <em>production</em>,<br>not in demos.</span></h2>
+    <p class="lead" reveal><span lang="pt">IA generativa só vale quando é rápida, segura, observável e útil. Gerar código ficou fácil; projetar sistemas resilientes continua exigindo engenharia.</span><span lang="en">Generative AI only matters when it is fast, secure, observable and useful. Generating code got easy; designing resilient systems still takes engineering.</span></p>
+    <app-ai-lab />
   </div>
 </section>
 
@@ -91,21 +87,35 @@ import { CV, Lang, MARQUEE } from './data';
   </div>
 </section>
 
+<!-- NUMBERS -->
+<section style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="tag"><span lang="pt">Impacto medido</span><span lang="en">Measured impact</span></div>
+    <h2 reveal><span lang="pt">Código que <em>move</em> ponteiros.</span><span lang="en">Code that <em>moves</em> the needle.</span></h2>
+    <div class="nums" reveal>
+      <div class="num"><b data-count="40">0<sup>%</sup></b><p lang="pt">menos tempo de resposta no frontend</p><p lang="en">faster frontend response time</p><small>Zup · Itaú</small></div>
+      <div class="num"><b data-count="35">0<sup>%</sup></b><p lang="pt">mais performance em banco e backend</p><p lang="en">better database & backend performance</p><small>IBM</small></div>
+      <div class="num"><b data-count="25">0<sup>%</sup></b><p lang="pt">menos latência de consultas</p><p lang="en">lower query latency</p><small>Decision · Itaú</small></div>
+      <div class="num"><b data-count="15">0<sup>%</sup></b><p lang="pt">menos incidentes pós-deploy</p><p lang="en">fewer post-deploy incidents</p><small>CI&amp;T · Open Finance</small></div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="sobre">
   <div class="wrap about-grid">
     <div class="about-text">
       <div class="tag"><span lang="pt">Sobre</span><span lang="en">About</span></div>
-      <h2 reveal><span lang="pt">Arquitetura sólida.<br><em>IA aplicada.</em></span><span lang="en">Solid architecture.<br><em>Applied AI.</em></span></h2>
+      <h2 reveal><span lang="pt">Levo IA para <em>produção</em>.</span><span lang="en">Taking AI to <em>production</em>.</span></h2>
       <div lang="pt">
-        <p reveal>Sou <strong>Software Engineer</strong> com cerca de <strong>5 anos em sistemas financeiros</strong>, com foco em <span class="hl">AI Engineering</span>. Construo aplicações com <strong>.NET e AWS</strong> e integro <strong>LLMs, RAG e AI Agents</strong> a produtos reais.</p>
-        <p reveal>No backend: C#, ASP.NET Core e Entity Framework Core, com microsserviços na AWS. No frontend: Angular, React e TypeScript. Meu foco são APIs REST, integrações entre sistemas e aplicações de alta disponibilidade.</p>
-        <p reveal>Hoje aplico RAG e orquestração de AI Agents na plataforma de <strong>International Cash Management do Itaú Unibanco</strong>, e curso pós em Engenharia de IA Aplicada.</p>
+        <p reveal>Sou <strong>AI Engineer</strong> e engenheiro de software full stack, com cerca de <strong>5 anos em sistemas financeiros</strong>. Levo <strong>LLMs, RAG e AI Agents</strong> para produção dentro de fluxos bancários regulados, com limites, auditoria e evals no CI.</p>
+        <p reveal>Antes da IA, construí microsserviços <strong>C#/.NET na AWS</strong> e frontends em Angular e React para Itaú, Bradesco e Banco do Brasil: modernização de legado, Open Banking e pagamentos. Cuido das entregas de ponta a ponta, do system design às evals.</p>
+        <p reveal>Pós-graduação em <strong>Engenharia de IA Aplicada</strong> (UNIPDS) e graduação em Engenharia de Software (Descomplica, previsão 2027).</p>
       </div>
       <div lang="en">
-        <p reveal>I'm a <strong>Software Engineer</strong> with about <strong>5 years in financial systems</strong>, focused on <span class="hl">AI Engineering</span>. I build applications with <strong>.NET and AWS</strong> and bring <strong>LLMs, RAG and AI Agents</strong> into real products.</p>
-        <p reveal>Backend: C#, ASP.NET Core and Entity Framework Core, with microservices on AWS. Frontend: Angular, React and TypeScript. My focus is REST APIs, system integration and high-availability applications.</p>
-        <p reveal>Today I apply RAG and AI Agent orchestration on <strong>Itaú Unibanco's International Cash Management</strong> platform, while doing a postgraduate degree in Applied AI Engineering.</p>
+        <p reveal>I'm an <strong>AI Engineer</strong> and full stack software engineer with about <strong>5 years in financial systems</strong>. I take <strong>LLMs, RAG and AI Agents</strong> into production inside regulated banking flows, with limits, audit trails and evals in CI.</p>
+        <p reveal>Before AI, I built <strong>C#/.NET microservices on AWS</strong> and Angular/React frontends for Itaú, Bradesco and Banco do Brasil: legacy modernization, Open Banking and payments. I own work end to end, from system design to evals.</p>
+        <p reveal>Postgraduate degree in <strong>Applied AI Engineering</strong> (UNIPDS) and a B.Sc. in Software Engineering (Descomplica, expected 2027).</p>
       </div>
       <div class="banks" reveal>
         <div class="bank"><b>Itaú Unibanco</b><span>Cash Mgmt · AI</span></div>
@@ -114,16 +124,6 @@ import { CV, Lang, MARQUEE } from './data';
       </div>
     </div>
     <app-pipeline reveal />
-  </div>
-</section>
-
-<!-- AI -->
-<section id="ai" class="ai-sec">
-  <div class="wrap">
-    <div class="tag">AI Engineering</div>
-    <h2 reveal><span lang="pt">LLMs em <em>produção</em>,<br>não em demo.</span><span lang="en">LLMs in <em>production</em>,<br>not in demos.</span></h2>
-    <p class="lead" reveal><span lang="pt">IA generativa só vale quando é rápida, segura, observável e útil. Gerar código ficou fácil; projetar sistemas resilientes continua exigindo engenharia.</span><span lang="en">Generative AI only matters when it is fast, secure, observable and useful. Generating code got easy; designing resilient systems still takes engineering.</span></p>
-    <app-ai-lab />
   </div>
 </section>
 
@@ -143,10 +143,10 @@ import { CV, Lang, MARQUEE } from './data';
     <div class="tag">Stack</div>
     <h2 reveal><span lang="pt">Caixa de <em>ferramentas</em>.</span><span lang="en">The <em>toolbox</em>.</span></h2>
     <div class="stack-grid">
-      <div class="sg" reveal><h5>Backend <span>01</span></h5><ul><li>C# · .NET<span>core</span></li><li>ASP.NET Core<span>api</span></li><li>Entity Framework Core<span>orm</span></li><li>Node.js · BFF<span>edge</span></li><li>WCF · SOAP<span>legacy</span></li><li>SQL Server · PostgreSQL<span>db</span></li></ul></div>
-      <div class="sg" reveal><h5>Frontend <span>02</span></h5><ul><li>Angular<span>signals</span></li><li>React<span>hooks</span></li><li>TypeScript<span>strict</span></li><li>RxJS<span>streams</span></li><li>AngularJS<span>migration</span></li><li>Design Systems<span>ui</span></li></ul></div>
-      <div class="sg" reveal><h5>Cloud · Ops <span>03</span></h5><ul><li>AWS Lambda · ECS<span>compute</span></li><li>Aurora · SQS/SNS<span>data</span></li><li>CloudWatch<span>obs</span></li><li>Docker · Kubernetes<span>ship</span></li><li>Kafka · RabbitMQ<span>events</span></li><li>Azure · CI/CD<span>pipeline</span></li></ul></div>
-      <div class="sg" reveal><h5>AI · Quality <span>04</span></h5><ul><li>LLMs · OpenAI API<span>gen</span></li><li>RAG · Redis · pgvector<span>ctx</span></li><li>MCP · LangGraph<span>agents</span></li><li>xUnit · Jest<span>unit</span></li><li>Cypress · Playwright<span>e2e</span></li><li>Spec-Driven Dev<span>spec</span></li></ul></div>
+      <div class="sg" reveal><h5>AI Engineering <span>01</span></h5><ul><li>LLMs · OpenAI · Claude<span>gen</span></li><li>RAG · pgvector · Redis<span>ctx</span></li><li>LangGraph · LangChain<span>agents</span></li><li>MCP · tool calling<span>tools</span></li><li>Evals · Langfuse<span>quality</span></li><li>LightGBM · scikit-learn<span>ml</span></li></ul></div>
+      <div class="sg" reveal><h5>Backend <span>02</span></h5><ul><li>C# · .NET · ASP.NET Core<span>core</span></li><li>Python · FastAPI<span>ai svc</span></li><li>Entity Framework Core<span>orm</span></li><li>Node.js · BFF<span>edge</span></li><li>Kafka · RabbitMQ<span>events</span></li><li>SQL Server · PostgreSQL<span>db</span></li></ul></div>
+      <div class="sg" reveal><h5>Frontend <span>03</span></h5><ul><li>Angular<span>signals</span></li><li>React<span>hooks</span></li><li>TypeScript<span>strict</span></li><li>RxJS<span>streams</span></li><li>Design Systems<span>ui</span></li><li>Next.js<span>ssr</span></li></ul></div>
+      <div class="sg" reveal><h5>Cloud · Quality <span>04</span></h5><ul><li>AWS Lambda · ECS<span>compute</span></li><li>Aurora · SQS/SNS<span>data</span></li><li>CloudWatch · OpenTelemetry<span>obs</span></li><li>Docker · Kubernetes<span>ship</span></li><li>Terraform · CI/CD<span>infra</span></li><li>xUnit · Jest · Playwright<span>tests</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -203,7 +203,7 @@ import { CV, Lang, MARQUEE } from './data';
   <div class="wrap">
     <div class="tag" style="justify-content:center"><span lang="pt">Contato</span><span lang="en">Contact</span></div>
     <h2 reveal><span lang="pt">Bora construir<br><em>algo grande?</em></span><span lang="en">Let's build<br><em>something big?</em></span></h2>
-    <p class="lead" reveal style="margin:0 auto"><span lang="pt">Procuro vagas de Software Engineer e AI Engineer com .NET, AWS, LLMs, RAG e AI Agents, no Brasil ou remoto para fora.</span><span lang="en">Looking for Software Engineer and AI Engineer roles with .NET, AWS, LLMs, RAG and AI Agents, in Brazil or remote worldwide.</span></p>
+    <p class="lead" reveal style="margin:0 auto"><span lang="pt">Procuro vagas de AI Engineer e Software Engineer com LLMs, RAG, AI Agents, .NET e AWS, no Brasil ou remoto para fora.</span><span lang="en">Looking for AI Engineer and Software Engineer roles with LLMs, RAG, AI Agents, .NET and AWS, in Brazil or remote worldwide.</span></p>
     <div class="mail" reveal (click)="copyEmail()">{{ email }} <small>{{ copied() ? (lang() === 'pt' ? 'copiado ✓' : 'copied ✓') : (lang() === 'pt' ? 'clique para copiar' : 'click to copy') }}</small></div>
     <div class="socials" reveal>
       <a class="btn p" [href]="'mailto:' + email">Email</a>
@@ -213,6 +213,7 @@ import { CV, Lang, MARQUEE } from './data';
     </div>
   </div>
 </section>
+
 </main>
 
 <footer><div class="wrap">

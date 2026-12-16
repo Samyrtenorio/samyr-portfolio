@@ -12,21 +12,21 @@ import { QA } from '../data';
     <div class="cell c4" reveal>
       <span class="ic">01 · RAG</span>
       <h4>Retrieval-Augmented Generation</h4>
-      <p lang="pt">Pipelines RAG com OpenAI API e bancos vetoriais (Redis, pgvector), conectando recuperação de contexto a fluxos financeiros reais.</p>
-      <p lang="en">RAG pipelines with the OpenAI API and vector databases (Redis, pgvector), wiring context retrieval into real financial flows.</p>
+      <p lang="pt">RAG híbrido com OpenAI API, pgvector e Redis: a resposta cita a fonte ou recusa. Nada de inventar norma de pagamento.</p>
+      <p lang="en">Hybrid RAG with the OpenAI API, pgvector and Redis: answers cite their source or refuse. No invented payment rules.</p>
       <div class="vec">@for (o of vec(); track $index) { <i [style.opacity]="o"></i> }</div>
     </div>
     <div class="cell c2" reveal>
       <span class="ic">02 · AGENTS + MCP</span>
       <h4><span lang="pt">Agentes e MCP</span><span lang="en">Agents & MCP</span></h4>
-      <p lang="pt">AI Agents com tool calling e servidores MCP em .NET, integrados a microsserviços na AWS, com guardrails determinísticos.</p>
-      <p lang="en">Tool-calling AI Agents and .NET MCP servers integrated with AWS microservices, with deterministic guardrails.</p>
+      <p lang="pt">Agentes com LangGraph e tool calling: o modelo nunca vê conta nem aprova nada. O código aplica limite, corte e dupla aprovação.</p>
+      <p lang="en">LangGraph agents with tool calling: the model never sees an account or approves anything. Code enforces limits, cut-offs and four-eyes approval.</p>
     </div>
     <div class="cell c2" reveal>
-      <span class="ic">03 · STREAMING UI</span>
-      <h4><span lang="pt">Front que conversa</span><span lang="en">Frontends that talk</span></h4>
-      <p lang="pt">Angular com Signals e React para respostas em streaming, estado de conversa e trace de tools.</p>
-      <p lang="en">Angular Signals and React for streaming responses, conversation state and tool traces.</p>
+      <span class="ic">03 · EVALS + SAFETY</span>
+      <h4><span lang="pt">Evals e guardrails</span><span lang="en">Evals & guardrails</span></h4>
+      <p lang="pt">LLM evals no CI contra gabarito e linha de base sem LLM, defesa contra prompt injection e mascaramento de dados (LGPD).</p>
+      <p lang="en">LLM evals in CI against a golden set and a non-LLM baseline, prompt-injection defense and PII masking (LGPD).</p>
     </div>
     <div class="cell c4" reveal>
       <span class="ic">04 · LIVE</span>

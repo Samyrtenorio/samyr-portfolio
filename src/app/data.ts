@@ -11,54 +11,54 @@ export interface Job {
 
 export const JOBS: Job[] = [
   {
-    co: 'Decision Inc.', cl: 'Itaú Unibanco', when: { pt: 'mai 2026 — atual', en: 'May 2026 — now' }, dur: { pt: '8 meses', en: '8 months' }, now: true, m: '-25%',
+    co: 'Decision Inc.', cl: 'Itaú Unibanco', when: { pt: 'mai 2026 — atual', en: 'May 2026 — now' }, dur: { pt: '7 meses', en: '7 months' }, now: true, m: '-25%',
     ml: { pt: 'latência de consultas', en: 'query latency' },
     sum: {
-      pt: 'International Cash Management: pagamentos internacionais e operações transfronteiriças. Frontend Angular/React sobre microsserviços .NET na AWS, com LLMs, RAG e AI Agents.',
-      en: 'International Cash Management: cross-border payments. Angular/React frontends over .NET microservices on AWS, with LLMs, RAG and AI Agents.',
+      pt: 'AI Engineer e full stack no International Cash Management do Itaú: pagamentos internacionais e agentes de IA em produção bancária.',
+      en: "AI Engineer and full stack on Itaú's International Cash Management: cross-border payments and AI agents in banking production.",
     },
     b: {
-      pt: ['Fluxos de cadastro, consulta, edição, aprovação e exclusão de beneficiários com Angular Standalone, TypeScript e RxJS, com autorização e compliance em cada etapa.', 'Interfaces de ordens de pagamento internacionais nos canais SWIFT, Clearing e Account.', 'RAG com LLMs via OpenAI API e Redis como banco vetorial, ligando recuperação de contexto aos fluxos.', 'Orquestração de AI Agents integrados ao RAG e aos microsserviços .NET na AWS.', 'Integração com APIs REST via Caronte/HATEOAS, organizada em Services, Adapters e DTOs.', 'Spec-Driven Development e testes com Jest e Cypress nos fluxos críticos.'],
-      en: ['Beneficiary create, search, edit, approve and delete flows with Angular Standalone, TypeScript and RxJS, with authorization and compliance at every step.', 'International payment order UIs across SWIFT, Clearing and Account channels.', 'RAG with LLMs via the OpenAI API and Redis as a vector database, wiring context retrieval into the flows.', 'AI Agent orchestration integrated with RAG and .NET microservices on AWS.', 'REST API integration via Caronte/HATEOAS, organized into Services, Adapters and DTOs.', 'Spec-Driven Development and Jest/Cypress tests on critical flows.'],
+      pt: ['Agente de IA para tesoureiros: pedido ou fatura em PDF vira ordem de pagamento só por ferramentas tipadas, e o código confere limite, horário de corte, cotação e dupla aprovação.', 'RAG híbrido sobre manuais de pagamento (pgvector HNSW + full-text, merge por RRF) que cita a fonte ou recusa a resposta.', 'Triagem de sanções e PEP com zero falso negativo como gate de CI; o LLM só explica o alerta, com citações conferidas em código.', 'Evals de LLM no CI contra gabarito gerado por código e linha de base sem LLM, com guardrails contra prompt injection e mascaramento de dados (LGPD).', 'Frontend em Angular e React sobre microsserviços C#/.NET na AWS, com LangGraph e MCP na orquestração dos agentes.'],
+      en: ["Treasurer AI agent: a request or invoice PDF becomes a payment order through typed tools only, while code checks limits, cut-off time, FX quote and four-eyes approval.", 'Hybrid RAG over the payments manual (pgvector HNSW + full-text, merged with RRF) that cites its source or refuses to answer.', 'Sanctions and PEP screening with zero false negatives as a CI gate; the LLM only explains each alert, with citations checked in code.', 'LLM evals in CI against a code-generated golden set and a non-LLM baseline, with prompt-injection guardrails and PII masking (LGPD).', 'Angular and React frontends over C#/.NET microservices on AWS, with LangGraph and MCP orchestrating the agents.'],
     },
-    st: ['Angular', 'React', 'C#/.NET', 'AWS', 'OpenAI API', 'RAG', 'Redis Vector', 'AI Agents', 'Jest', 'Cypress'],
+    st: ['Python', 'FastAPI', 'C#/.NET', 'Angular', 'React', 'LangGraph', 'RAG', 'OpenAI API', 'Anthropic Claude', 'pgvector', 'Redis', 'AWS'],
   },
   {
-    co: 'Zup Innovation', cl: 'Itaú Unibanco', when: { pt: 'jul 2025 — mai 2026', en: 'Jul 2025 — May 2026' }, dur: { pt: '11 meses', en: '11 months' }, m: '-40%',
+    co: 'Zup Innovation', cl: 'Itaú Unibanco', when: { pt: 'mai 2025 — mai 2026', en: 'May 2025 — May 2026' }, dur: { pt: '1 ano', en: '1 year' }, m: '-40%',
     ml: { pt: 'tempo de resposta do frontend', en: 'frontend response time' },
     sum: {
-      pt: 'Sustentação e modernização de sistemas corporativos financeiros: migração de legados para Angular e microsserviços .NET na AWS.',
-      en: 'Maintaining and modernizing corporate financial systems: migrating legacy apps to Angular and .NET microservices on AWS.',
+      pt: 'Software engineer full stack: modernização de sistemas financeiros e o primeiro uso de IA generativa em produção no time.',
+      en: "Full stack software engineer: modernizing financial systems and the team's first production use of generative AI.",
     },
     b: {
-      pt: ['Microsserviços C#/.NET na AWS com BFF em Node.js e mensageria com Kafka e RabbitMQ.', 'Frontend em Angular, React, AngularJS, TypeScript e RxJS integrado a APIs backend.', 'APIs REST conectando aplicações modernas a sistemas legados; serviços WCF e SOAP.', 'SQL Server e Entity Framework Core em persistência e integração de dados.', 'Análise de gargalos e melhorias de performance, estabilidade e manutenibilidade.', 'Mentoria de devs em Angular, arquitetura de componentes, RxJS e code review.'],
-      en: ['C#/.NET microservices on AWS with a Node.js BFF and Kafka/RabbitMQ messaging.', 'Frontend in Angular, React, AngularJS, TypeScript and RxJS integrated with backend APIs.', 'REST APIs bridging modern apps and legacy systems; WCF and SOAP services.', 'SQL Server and Entity Framework Core for persistence and data integration.', 'Bottleneck analysis and performance, stability and maintainability improvements.', 'Mentored developers on Angular, component architecture, RxJS and code review.'],
+      pt: ['Migração de aplicações legadas para Angular e microsserviços C#/.NET na AWS, com BFF em Node.js e mensageria com Kafka e RabbitMQ.', 'Análise de código Web Forms e WCF com LLMs (OpenAI API e Anthropic Claude) e RAG sobre o código legado, para mapear regras de negócio antes de cada migração.', 'Agente com LangChain e LangGraph para tarefas de migração: tool calling, servidor MCP com a documentação e nada entra sem testes verdes e revisão humana.', 'Análise de gargalos com CloudWatch e melhorias de performance, latência e estabilidade; mentoria em Angular e RxJS.'],
+      en: ['Migrated legacy applications to Angular and C#/.NET microservices on AWS, with a Node.js BFF and Kafka/RabbitMQ messaging.', 'LLM-assisted analysis of legacy Web Forms and WCF code (OpenAI API and Anthropic Claude) with RAG over the codebase, mapping business rules before each migration.', 'LangChain and LangGraph agent for migration tasks: tool calling, an MCP server for the docs, and nothing merges without green tests and human review.', 'Bottleneck analysis with CloudWatch and performance, latency and stability improvements; mentored on Angular and RxJS.'],
     },
-    st: ['.NET', 'ASP.NET', 'Angular', 'React', 'Node.js BFF', 'Kafka', 'RabbitMQ', 'SQL Server', 'WCF/SOAP'],
+    st: ['C#/.NET', 'Angular', 'React', 'Node.js BFF', 'Kafka', 'RabbitMQ', 'LangChain', 'LangGraph', 'MCP', 'WCF/SOAP'],
   },
   {
-    co: 'CI&T', cl: 'Bradesco · Open Finance', when: { pt: 'fev 2025 — jul 2025', en: 'Feb 2025 — Jul 2025' }, dur: { pt: '6 meses', en: '6 months' }, m: '-15%',
+    co: 'CI&T', cl: 'Bradesco · Open Finance', when: { pt: 'mai 2024 — mai 2025', en: 'May 2024 — May 2025' }, dur: { pt: '1 ano', en: '1 year' }, m: '-15%',
     ml: { pt: 'incidentes pós-deploy', en: 'post-deploy incidents' },
     sum: {
       pt: 'Open Banking e Open Finance em ambiente regulado, onde segurança e integração entre sistemas são requisitos centrais.',
-      en: 'Open Banking and Open Finance in a regulated environment where security and system integration are core requirements.',
+      en: 'Open Banking and Open Finance in a regulated environment, where security and system integration are core requirements.',
     },
     b: {
-      pt: ['APIs e serviços backend em C# e .NET na AWS com regras de negócio e validações financeiras.', 'Fluxos de consentimento para autorização e compartilhamento de dados financeiros, conforme a regulação.', 'Transição de componentes monolíticos para microsserviços na AWS via APIs REST.', 'Funcionalidades de pagamentos e integrações entre sistemas bancários.', 'Frontend em Angular, React e TypeScript integrado às APIs.'],
-      en: ['Backend APIs and services in C# and .NET on AWS with financial business rules and validation.', 'Consent flows for authorizing and sharing financial data, per regulatory requirements.', 'Moved monolithic components to microservices on AWS via REST APIs.', 'Payment features and integrations between banking systems.', 'Frontend in Angular, React and TypeScript integrated with the APIs.'],
+      pt: ['APIs e serviços backend em C# e .NET na AWS, com regras de negócio e validações financeiras.', 'Fluxos de consentimento para autorização e compartilhamento de dados (Open Finance), com OAuth 2.0 e trilha de auditoria.', 'Transição de componentes monolíticos para microsserviços na AWS via APIs REST, com testes em xUnit e Jest e pipelines de CI/CD.', 'Primeiros protótipos com a OpenAI API para resumir logs de erro e uso de assistentes de código com LLM.'],
+      en: ['Backend APIs and services in C# and .NET on AWS, with financial business rules and validation.', 'Consent flows for authorizing and sharing financial data (Open Finance), with OAuth 2.0 and audit trails.', 'Moved monolithic components to AWS microservices via REST APIs, with xUnit and Jest tests and CI/CD pipelines.', 'First OpenAI API prototypes summarizing API error logs, and LLM coding assistants in daily work.'],
     },
-    st: ['C#/.NET', 'AWS', 'Angular', 'React', 'TypeScript', 'Open Finance', 'Microservices'],
+    st: ['C#/.NET', 'AWS', 'Angular', 'React', 'TypeScript', 'OAuth 2.0', 'Open Finance', 'Microservices'],
   },
   {
-    co: 'IBM', cl: 'Banco do Brasil · setor financeiro', when: { pt: 'fev 2021 — fev 2025', en: 'Feb 2021 — Feb 2025' }, dur: { pt: '4 anos 1 mês', en: '4 yrs 1 mo' }, m: '+35%',
+    co: 'IBM', cl: 'Banco do Brasil · Bradesco', when: { pt: 'fev 2021 — mai 2024', en: 'Feb 2021 — May 2024' }, dur: { pt: '3 anos e 3 meses', en: '3 years 3 months' }, m: '+35%',
     ml: { pt: 'performance de banco e backend', en: 'database & backend performance' },
     sum: {
-      pt: 'Modernização, sustentação e integração de tecnologias legadas em sistemas corporativos do setor financeiro.',
-      en: 'Modernization, maintenance and integration of legacy technology in corporate financial systems.',
+      pt: 'Modernização, sustentação e integração de sistemas corporativos do setor financeiro, com foco em tecnologias legadas.',
+      en: 'Modernization, maintenance and integration of corporate financial systems, focused on legacy technology.',
     },
     b: {
-      pt: ['Aplicações em C#, .NET Framework, ASP.NET Core e Web Forms.', 'Migração de sistemas legados para Angular e arquiteturas frontend modernas.', 'APIs REST em .NET na AWS conectando aplicações modernas a legados.', 'Serviços WCF e SOAP para comunicação entre sistemas corporativos.', 'SQL Server e Entity Framework Core em persistência e consultas.', 'Mentoria em Angular, RxJS e code review; CI/CD e testes automatizados.'],
-      en: ['Applications in C#, .NET Framework, ASP.NET Core and Web Forms.', 'Migrated legacy systems to Angular and modern frontend architecture.', '.NET REST APIs on AWS bridging modern apps and legacy systems.', 'WCF and SOAP services for corporate system communication.', 'SQL Server and Entity Framework Core for persistence and queries.', 'Mentored on Angular, RxJS and code review; CI/CD and automated testing.'],
+      pt: ['Aplicações em C#, .NET Framework, ASP.NET Core e Web Forms, com migração para Angular e arquiteturas frontend modernas.', 'APIs REST em .NET na AWS conectando aplicações modernas a sistemas legados; serviços WCF e SOAP.', 'SQL Server e Entity Framework Core com otimização de consultas e persistência de dados.', 'Mentoria em Angular, RxJS e code review; Agile e Enterprise Design Thinking com as áreas de negócio.'],
+      en: ['Applications in C#, .NET Framework, ASP.NET Core and Web Forms, migrated to Angular and modern frontend architecture.', 'REST APIs in .NET on AWS bridging modern apps and legacy systems; WCF and SOAP services.', 'SQL Server and Entity Framework Core with query optimization and data persistence.', 'Mentored on Angular, RxJS and code review; Agile and Enterprise Design Thinking with business stakeholders.'],
     },
     st: ['C#', '.NET Framework', 'ASP.NET Core', 'Angular', 'AngularJS', 'WCF/SOAP', 'SQL Server', 'EF Core'],
   },
@@ -120,20 +120,20 @@ export const PROJECTS: { n: string; l: string; d: T; live?: string; feat?: boole
 ];
 
 export const ROLES: Record<Lang, string[]> = {
-  pt: ['Software Engineer · .NET + AWS', 'AI Engineer · LLMs, RAG, MCP e Agents', 'Full Stack · Angular + React', '~5 anos em sistemas financeiros'],
-  en: ['Software Engineer · .NET + AWS', 'AI Engineer · LLMs, RAG, MCP & Agents', 'Full Stack · Angular + React', '~5 years in financial systems'],
+  pt: ['AI Engineer · LLMs, RAG, Agents e MCP', 'Engenheiro de Software Full Stack · .NET + AWS', 'Angular · React · TypeScript', '~5 anos em fintech e pagamentos'],
+  en: ['AI Engineer · LLMs, RAG, Agents & MCP', 'Full Stack Software Engineer · .NET + AWS', 'Angular · React · TypeScript', '~5 years in fintech & payments'],
 };
 
 export const QA: Record<Lang, [string, string][]> = {
   pt: [
-    ['Qual a stack principal do Samyr?', 'C# / .NET + AWS no backend, Angular e React no front, e LLMs com RAG, MCP e AI Agents por cima. Tudo em produção bancária.'],
-    ['Ele já trabalhou com IA de verdade?', 'Sim: RAG com OpenAI API + Redis vetorial e orquestração de AI Agents no International Cash Management do Itaú.'],
-    ['Por que contratar?', '~5 anos em sistemas financeiros críticos, métricas reais (-40% resposta, -25% latência) e visão de arquitetura ponta a ponta.'],
+    ['Qual a stack principal do Samyr?', 'AI Engineering com LLMs, RAG, AI Agents e MCP, sobre um backend C#/.NET na AWS e frontends em Angular e React. Tudo em produção bancária.'],
+    ['Ele já colocou IA em produção?', 'Sim: um agente de IA para tesoureiros no Itaú, RAG que cita a fonte ou recusa, triagem de sanções e evals de LLM rodando no CI.'],
+    ['Por que contratar?', 'Cerca de 5 anos em sistemas financeiros, métricas reais (-25% de latência, -40% de resposta no frontend) e a disciplina de medir IA contra linhas de base simples.'],
   ],
   en: [
-    ["What's Samyr's main stack?", 'C# / .NET + AWS on the backend, Angular and React on the front, with LLMs, RAG, MCP and AI Agents on top. All in banking production.'],
-    ['Has he shipped real AI?', 'Yes: RAG with the OpenAI API + Redis vectors and AI Agent orchestration on Itaú International Cash Management.'],
-    ['Why hire him?', '~5 years on critical financial systems, real metrics (-40% response time, -25% latency) and end-to-end architecture thinking.'],
+    ["What's Samyr's main stack?", 'AI Engineering with LLMs, RAG, AI Agents and MCP, on a C#/.NET backend on AWS with Angular and React frontends. All in banking production.'],
+    ['Has he shipped real AI?', 'Yes: a treasurer AI agent at Itaú, RAG that cites its source or refuses, sanctions screening and LLM evals running in CI.'],
+    ['Why hire him?', '~5 years on critical financial systems, real metrics (-25% latency, -40% frontend response time) and the discipline of measuring AI against simple baselines.'],
   ],
 };
 

@@ -31,13 +31,13 @@ import { CV, ROLES } from '../data';
           <img class="avatar" src="img/avatar.jpg" alt="Samyr Akin Cavalcanti" width="120" height="120">
           <div>
             <h3>Samyr Akin<br>Cavalcanti</h3>
-            <p>Software Engineer · AI Engineering</p>
+            <p>AI Engineer · Full Stack</p>
           </div>
         </div>
         <div class="kv">
           <div><span lang="pt">base</span><span lang="en">based in</span><span>Recife, BR</span></div>
           <div><span lang="pt">atual</span><span lang="en">current</span><span>Decision Inc. → Itaú Unibanco</span></div>
-          <div><span lang="pt">domínio</span><span lang="en">domain</span><span><span lang="pt">Sistemas financeiros</span><span lang="en">Financial systems</span></span></div>
+          <div><span lang="pt">domínio</span><span lang="en">domain</span><span><span lang="pt">Fintech e pagamentos</span><span lang="en">Fintech &amp; payments</span></span></div>
           <div><span lang="pt">experiência</span><span lang="en">experience</span><span>~5 <span lang="pt">anos</span><span lang="en">years</span></span></div>
           <div><span>uptime</span><span style="color:var(--lime)">● 99.99%</span></div>
         </div>
