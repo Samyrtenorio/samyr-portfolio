@@ -207,7 +207,7 @@ import { CV, Lang, MARQUEE } from './data';
     <div class="mail" reveal (click)="copyEmail()">{{ email }} <small>{{ copied() ? (lang() === 'pt' ? 'copiado ✓' : 'copied ✓') : (lang() === 'pt' ? 'clique para copiar' : 'click to copy') }}</small></div>
     <div class="socials" reveal>
       <a class="btn p" [href]="'mailto:' + email">Email</a>
-      <a class="btn g" [href]="cv()" download><span lang="pt">Baixar currículo (PDF)</span><span lang="en">Download résumé (PDF)</span> ↓</a>
+      <a class="btn g" [href]="cv()" download><span lang="pt">Baixar currículo (PDF)</span><span lang="en">Download resume (PDF)</span> ↓</a>
       <a class="btn g" href="https://www.linkedin.com/in/samyrakin-dotnet/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn g" href="https://github.com/Samyrtenorio" target="_blank" rel="noopener">GitHub ↗</a>
     </div>

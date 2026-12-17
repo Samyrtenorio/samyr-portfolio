@@ -130,7 +130,7 @@ export class Terminal {
     },
     {
       id: 'cv', match: /\bcv\b|curriculo|resume|baixar|download/,
-      answer: l => l === 'pt' ? 'Baixando o currículo em português (PDF)…' : 'Downloading the résumé in English (PDF)…',
+      answer: l => l === 'pt' ? 'Baixando o currículo em português (PDF)…' : 'Downloading the resume in English (PDF)…',
       action: () => this.download(),
     },
     {
@@ -182,7 +182,7 @@ export class Terminal {
     this.lines.set([{
       kind: 'sys',
       text: this.lang() === 'pt'
-        ? 'Bem-vindo! Faça uma pergunta sobre mim (ex.: "qual sua formação?") ou digite "help".'
+        ? 'Bem-vindo! Faça uma pergunta sobre mim (ex.: "qual sua formação?") ou digite "ajuda".'
         : 'Welcome! Ask me something (e.g. "what is your education?") or type "help".',
     }]);
   }
