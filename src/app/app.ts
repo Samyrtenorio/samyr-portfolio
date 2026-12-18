@@ -110,12 +110,12 @@ import { CV, Lang, MARQUEE } from './data';
       <div lang="pt">
         <p reveal>Sou <strong>AI Engineer</strong> e engenheiro de software full stack, com cerca de <strong>5 anos em sistemas financeiros</strong>. Levo <strong>LLMs, RAG e AI Agents</strong> para produção dentro de fluxos bancários regulados, com limites, auditoria e evals no CI.</p>
         <p reveal>Antes da IA, construí microsserviços <strong>C#/.NET na AWS</strong> e frontends em Angular e React para Itaú, Bradesco e Banco do Brasil: modernização de legado, Open Banking e pagamentos. Cuido das entregas de ponta a ponta, do system design às evals.</p>
-        <p reveal>Pós-graduação em <strong>Engenharia de IA Aplicada</strong> (UNIPDS) e graduação em Engenharia de Software (Descomplica, previsão 2027).</p>
+        <p reveal>Pós-graduação em <strong>Engenharia de IA Aplicada</strong> (UNIPDS) e graduação em Análise e Desenvolvimento de Sistemas (Descomplica, previsão 2027).</p>
       </div>
       <div lang="en">
         <p reveal>I'm an <strong>AI Engineer</strong> and full stack software engineer with about <strong>5 years in financial systems</strong>. I take <strong>LLMs, RAG and AI Agents</strong> into production inside regulated banking flows, with limits, audit trails and evals in CI.</p>
         <p reveal>Before AI, I built <strong>C#/.NET microservices on AWS</strong> and Angular/React frontends for Itaú, Bradesco and Banco do Brasil: legacy modernization, Open Banking and payments. I own work end to end, from system design to evals.</p>
-        <p reveal>Postgraduate degree in <strong>Applied AI Engineering</strong> (UNIPDS) and a B.Sc. in Software Engineering (Descomplica, expected 2027).</p>
+        <p reveal>Postgraduate degree in <strong>Applied AI Engineering</strong> (UNIPDS) and an undergraduate degree in Systems Analysis and Development (Descomplica, expected 2027).</p>
       </div>
       <div class="banks" reveal>
         <div class="bank"><b>Itaú Unibanco</b><span>Cash Mgmt · AI</span></div>
@@ -190,7 +190,7 @@ import { CV, Lang, MARQUEE } from './data';
         <p lang="pt">IA generativa, LLMs, agentes autônomos, pipelines RAG, engenharia de prompts e arquitetura escalável com segurança e governança.</p>
         <p lang="en">Generative AI, LLMs, autonomous agents, RAG pipelines, prompt engineering and scalable architecture with security and governance.</p>
         <div class="bar"><i data-w="20%"></i></div></div>
-      <div class="ed" reveal><span class="y">2022 → 2027</span><h4>Descomplica</h4><div class="s"><span lang="pt">Bacharelado · Engenharia de Software</span><span lang="en">B.Sc. · Software Engineering</span></div>
+      <div class="ed" reveal><span class="y">2022 → 2027</span><h4>Descomplica</h4><div class="s"><span lang="pt">Graduação · Análise e Desenvolvimento de Sistemas</span><span lang="en">Undergraduate · Systems Analysis and Development</span></div>
         <p lang="pt">C#, .NET, Angular, Docker, microsserviços, SQL e o ciclo de vida completo do software, aplicado na prática em plataformas financeiras.</p>
         <p lang="en">C#, .NET, Angular, Docker, microservices, SQL and the full software lifecycle, applied hands-on in financial platforms.</p>
         <div class="bar"><i data-w="80%"></i></div></div>
