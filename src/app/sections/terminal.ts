@@ -83,8 +83,8 @@ export class Terminal {
     {
       id: 'graduate', match: /quando.*(forma|termina|conclu)|se forma|formatura|previsao|conclus|when.*(graduat|finish)|graduat(e|ion) date|graduate\b/,
       answer: l => l === 'pt'
-        ? 'Previsão de conclusão do Bacharelado em Engenharia de Software (Descomplica): 2027. Em paralelo, faço pós-graduação em Engenharia de IA Aplicada na UNIPDS, iniciada em 2026.'
-        : 'Expected graduation from my B.Sc. in Software Engineering (Descomplica): 2027. In parallel I am doing a postgraduate degree in Applied AI Engineering at UNIPDS, started in 2026.',
+        ? 'Previsão de conclusão da graduação em Análise e Desenvolvimento de Sistemas (Descomplica): 2027. Em paralelo, faço pós-graduação em Engenharia de IA Aplicada na UNIPDS, iniciada em 2026.'
+        : 'Expected graduation from my undergraduate degree in Systems Analysis and Development (Descomplica): 2027. In parallel I am doing a postgraduate degree in Applied AI Engineering at UNIPDS, started in 2026.',
     },
     {
       id: 'postgrad', match: /\bpos\b|pos-?gradua|unipds|especializa|postgrad|master|mba/,
@@ -95,8 +95,8 @@ export class Terminal {
     {
       id: 'education', match: /forma(cao|do)|faculdade|gradua|estud|educa|curso|universid|education|degree|college|universit|study|studies/,
       answer: l => l === 'pt'
-        ? 'Bacharelado em Engenharia de Software pela Descomplica (2022 a 2027) e pós-graduação em Engenharia de IA Aplicada pela UNIPDS (desde 2026).'
-        : 'B.Sc. in Software Engineering at Descomplica (2022 to 2027) and a postgraduate degree in Applied AI Engineering at UNIPDS (since 2026).',
+        ? 'Graduação em Análise e Desenvolvimento de Sistemas pela Descomplica (2022 a 2027) e pós-graduação em Engenharia de IA Aplicada pela UNIPDS (desde 2026).'
+        : 'Undergraduate degree in Systems Analysis and Development at Descomplica (2022 to 2027) and a postgraduate degree in Applied AI Engineering at UNIPDS (since 2026).',
     },
     {
       id: 'ai', match: /\bia\b|\bai\b|llm|rag|agente|agents?|mcp|inteligencia|openai|langchain|langgraph|vetor|vector|embedding/,
